@@ -14,3 +14,8 @@ GitHub Pages publishes the repository root from `main`. No build step is require
 - `assets/look-*.webp`: generated campaign images
 
 The imagery is AI generated. External Google Fonts may be requested by the stylesheet.
+
+
+## Curated fitting room demo
+
+Open [the six-look showcase](https://eldar0904.github.io/wearly/demo/). Includes winter layers, men’s tailoring, spring outfits, styling notes, same-model comparisons, browser-local favorites and downloadable look cards. All photography is prepared AI-generated concept imagery. See [demo notes](demo/README.md) for scope and a recording flow.
