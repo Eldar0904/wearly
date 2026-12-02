@@ -975,3 +975,21 @@ select {
     animation: none !important;
   }
 }
+
+/* Waitlist form inside the "What's next" panel */
+.next-step-form {
+  margin: 26px auto 8px;
+  text-align: left;
+}
+.next-step-form .waitlist-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.next-step-form + .waitlist-done,
+.next-step .waitlist-done {
+  margin: 26px auto 8px;
+}
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

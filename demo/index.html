@@ -36,7 +36,10 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap"
     />
     <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="../assets/waitlist.css" />
     <script src="demo.js" defer></script>
+    <script src="../assets/config.js" defer></script>
+    <script src="../assets/wearly.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to fitting room</a>
@@ -165,13 +168,51 @@
           We’re exploring a personal fitting room for shopping across stores. For now, discover the
           sample edits and keep your favorites.
         </p>
+        <form
+          class="waitlist-form next-step-form"
+          data-page="demo"
+          data-waitlist="on"
+          hidden
+          novalidate
+        >
+          <label class="waitlist-label" for="waitlist-email-demo"
+            >Get an invitation when personal try-on is ready</label
+          >
+          <div class="waitlist-row">
+            <input
+              id="waitlist-email-demo"
+              type="email"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@example.com"
+              required
+            /><button type="submit">Join the waitlist</button>
+          </div>
+          <label class="waitlist-consent"
+            ><input type="checkbox" name="consent" required /><span
+              >Email me an invitation and major launch news. I’m 13 or older. Unsubscribe any time.
+              <a href="../privacy.html">Privacy note</a></span
+            ></label
+          >
+          <div class="waitlist-trap" aria-hidden="true">
+            <label
+              >Company <input type="text" name="company" tabindex="-1" autocomplete="off"
+            /></label>
+          </div>
+          <p class="waitlist-message" role="status" aria-live="polite"></p>
+        </form>
         <a href="../" class="text-button">About Wearly</a>
       </section>
     </main>
     <footer>
       <a class="brand" href="../">wearly<span>.</span></a>
       <p>Prepared AI imagery · Personal try-on coming later.</p>
-      <span>No email or photo collection.</span>
+      <span
+        ><span data-waitlist="off">No email or photo collection.</span
+        ><span data-waitlist="on" hidden>No photo uploads. Waitlist emails only.</span> ·
+        <a href="../privacy.html">Privacy</a></span
+      >
     </footer>
     <div id="status" role="status" aria-live="polite" class="toast"></div>
     <dialog id="compare-dialog" aria-labelledby="compare-title">

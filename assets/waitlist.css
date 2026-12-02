@@ -1,0 +1,102 @@
+/* Waitlist form, shared by the landing page and demo. Uses each page's colour tokens. */
+[hidden] {
+  display: none !important;
+}
+.waitlist-form {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+.waitlist-row {
+  display: flex;
+  gap: 10px;
+}
+.waitlist-form input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid #aaa99f;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.waitlist-form input[type="email"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.waitlist-form button[type="submit"] {
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.waitlist-form button[type="submit"]:hover {
+  background: #454740;
+}
+.waitlist-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: left;
+}
+.waitlist-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+}
+.waitlist-consent a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.waitlist-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.waitlist-message {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.waitlist-message.is-error {
+  color: #a02f23;
+}
+.waitlist-done {
+  display: grid;
+  gap: 6px;
+  max-width: 520px;
+  padding: 18px 20px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  text-align: left;
+}
+.waitlist-done strong {
+  font-weight: 500;
+}
+.waitlist-done span {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .waitlist-row {
+    flex-direction: column;
+  }
+}

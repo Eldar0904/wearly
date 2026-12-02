@@ -888,3 +888,45 @@ footer {
     transition: none !important;
   }
 }
+
+/* Waitlist section (shown only when assets/config.js enables it) */
+.waitlist {
+  background: var(--soft);
+  padding-block: 80px;
+}
+.waitlist-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.waitlist h2 {
+  font-size: 56px;
+}
+.waitlist-copy > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+.waitlist-label {
+  font-size: 12px;
+}
+.faq-list details p a,
+.footer-bottom a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .waitlist {
+    padding-block: 55px;
+  }
+  .waitlist-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .waitlist h2 {
+    font-size: 43px;
+  }
+}
