@@ -124,6 +124,15 @@ try {
 } catch {}
 const check =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>';
+const pad = (n) => String(n).padStart(2, "0");
+const scrollBehavior = () =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+// Keep the per-collection counts in the tabs in sync with the data above.
+document.querySelectorAll("[data-collection]").forEach((button) => {
+  const count = button.querySelector("span");
+  const collection = collections[button.dataset.collection];
+  if (count && collection) count.textContent = pad(collection.looks.length);
+});
 function current() {
   return collections[currentCollection].looks[currentIndex];
 }
@@ -149,7 +158,7 @@ function render() {
   $("main-photo").alt = "AI-generated " + c.model.toLowerCase() + " sample model wearing " + l.name;
   $("photo-title").textContent = l.name;
   $("photo-subtitle").textContent = c.label;
-  $("look-number").textContent = "0" + (currentIndex + 1) + " / 02";
+  $("look-number").textContent = pad(currentIndex + 1) + " / " + pad(c.looks.length);
   $("piece-count").textContent = l.pieces.length + " PIECES";
   $("pieces").replaceChildren(
     ...l.pieces.map((piece) => {
@@ -204,10 +213,10 @@ function renderSaved() {
         (b.onclick = () => {
           selectId(b.dataset.open);
           $("saved-panel").hidden = true;
-          $("saved-toggle").setAttribute("aria-pressed", "false");
+          $("saved-toggle").setAttribute("aria-expanded", "false");
           $("main-photo").scrollIntoView({
             block: "start",
-            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            behavior: scrollBehavior(),
           });
         }),
     );
@@ -253,12 +262,12 @@ $("save-look").onclick = () => {
 $("saved-toggle").onclick = () => {
   const opening = $("saved-panel").hidden;
   $("saved-panel").hidden = !opening;
-  $("saved-toggle").setAttribute("aria-pressed", String(opening));
-  if (opening) $("saved-panel").scrollIntoView({ block: "start", behavior: "smooth" });
+  $("saved-toggle").setAttribute("aria-expanded", String(opening));
+  if (opening) $("saved-panel").scrollIntoView({ block: "start", behavior: scrollBehavior() });
 };
 $("close-saved").onclick = () => {
   $("saved-panel").hidden = true;
-  $("saved-toggle").setAttribute("aria-pressed", "false");
+  $("saved-toggle").setAttribute("aria-expanded", "false");
   $("saved-toggle").focus();
 };
 function renderComparison() {
@@ -278,7 +287,9 @@ $("compare").onclick = () => {
       .join("");
   });
   $("compare-a").value = current().id;
-  $("compare-b").value = collections[currentCollection].looks[1 - currentIndex].id;
+  // Default the second picker to the next look in this collection (wrapping around).
+  const looks = collections[currentCollection].looks;
+  $("compare-b").value = looks[(currentIndex + 1) % looks.length].id;
   renderComparison();
   $("compare-dialog").showModal();
 };

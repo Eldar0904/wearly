@@ -13,7 +13,7 @@ GitHub Pages publishes the repository root from `main`. No build step is require
 - `assets/site.js`: sample outfit selection
 - `assets/look-*.webp`: generated campaign images
 
-The imagery is AI generated. External Google Fonts may be requested by the stylesheet.
+The imagery is AI generated. Both pages load the DM Sans and Italiana fonts from Google Fonts, so visitors' browsers contact Google's servers.
 
 
 ## Curated fitting room demo
