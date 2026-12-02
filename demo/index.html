@@ -1,1 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wearly — The fitting room</title><meta name="description" content="Explore six coordinated outfits, compare sample looks and save your favorites. A Wearly styling demo."><meta name="theme-color" content="#f9f8f5"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head><body><a class="skip" href="#main">Skip to fitting room</a><header><a href="../" class="brand" aria-label="Wearly home">wearly<span>.</span></a><span class="header-title">THE FITTING ROOM</span><button id="saved-toggle" class="saved-nav" aria-pressed="false">Saved looks <span id="saved-count">0</span></button></header><main id="main"><section class="intro"><div><p class="eyebrow">YOUR STYLE, CONSIDERED</p><h1>A good look.<br><em>A little more you.</em></h1></div><div class="intro-right"><p>Six complete outfits. Three thoughtful edits.<br>Explore what works together, and why.</p><span class="sample-label">Prepared AI samples · No photo upload</span></div></section><nav class="collections" aria-label="Outfit collection"><button data-collection="winter" aria-pressed="true">Winter layers <span>02</span></button><button data-collection="men" aria-pressed="false">Men’s tailoring <span>02</span></button><button data-collection="spring" aria-pressed="false">The spring edit <span>02</span></button></nav><section id="saved-panel" class="saved-panel" hidden><div class="section-label"><h2>Your shortlist</h2><button id="close-saved" class="text-button">Close shortlist</button></div><p class="muted">Saved only in this browser. No account needed.</p><div id="saved-list"></div></section><section class="workspace"><div class="photo-stage"><div class="photo-top"><span>THE SAMPLE FITTING ROOM</span><span id="look-number">01 / 02</span></div><img id="main-photo" src="../assets/demo-winter-0.webp" alt="AI-generated sample model in a camel winter outfit" width="768" height="1024"><div class="photo-caption"><span id="photo-subtitle">THE WINTER EDIT</span><h2 id="photo-title">City in camel</h2></div><span class="photo-credit">AI-GENERATED STYLING CONCEPT</span></div><div class="editor"><div class="editor-top"><p class="eyebrow" id="collection-label">THE WINTER EDIT</p><span id="model-label">Sample model · Woman</span></div><h2>Find your feeling.</h2><p class="muted" id="collection-description">Warm textures. Clean lines. A considered finish.</p><div id="look-options" class="look-options" role="group" aria-label="Choose an outfit"></div><div class="outfit-detail"><div class="detail-heading"><h3>The complete look</h3><span id="piece-count">6 PIECES</span></div><ul id="pieces"></ul></div><div class="stylist-note"><span class="note-mark" aria-hidden="true">✳</span><div><h3>Why it works</h3><p id="stylist-copy"></p></div></div><div class="actions"><button id="save-look" class="primary" aria-pressed="false">Save this look</button><button id="compare" class="secondary">Compare looks</button></div><button id="download" class="download text-button">Download look card</button><p class="honest-note">These looks are prepared examples, not live try-on results. The models and garments are AI generated; they do not depict exact retailer products or predict fit.</p></div></section><section class="shops"><div><p class="eyebrow">CONTINUE THE INSPIRATION</p><h2>Find pieces you love.</h2><p>Browse a few familiar stores for similar styles.</p></div><div class="shop-links"><a href="https://www.zara.com/us/" target="_blank" rel="noopener noreferrer">ZARA <span>Browse store</span></a><a href="https://www.massimodutti.com/us/" target="_blank" rel="noopener noreferrer">Massimo Dutti <span>Browse store</span></a><a href="https://shop.mango.com/us/en" target="_blank" rel="noopener noreferrer">MANGO <span>Browse store</span></a><p>Independent retailer links, US region. No affiliation or live stock connection. Images above are styling concepts, not product listings.</p></div></section><section class="next-step"><p class="eyebrow">WHAT’S NEXT</p><h2>One day, your photo.<br><em>Today, your next idea.</em></h2><p>We’re exploring a personal fitting room for shopping across stores. For now, discover the sample edits and keep your favorites.</p><a href="../" class="text-button">About Wearly</a></section></main><footer><a class="brand" href="../">wearly<span>.</span></a><p>Prepared AI imagery · Personal try-on coming later.</p><span>No email or photo collection.</span></footer><div id="status" role="status" aria-live="polite" class="toast"></div><dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-head"><div><p class="eyebrow">A DIFFERENT POINT OF VIEW</p><h2 id="compare-title">Side by side.</h2></div><button id="close-compare" class="close-button" aria-label="Close comparison">Close</button></div><p class="muted">Same sample model. Compare the styling, not physical fit.</p><div class="compare-selectors"><label>Your first look<select id="compare-a"></select></label><label>Another possibility<select id="compare-b"></select></label></div><div class="compare-photos"><figure><img id="compare-photo-a" alt="First selected sample outfit"><figcaption id="compare-caption-a"></figcaption></figure><figure><img id="compare-photo-b" alt="Second selected sample outfit"><figcaption id="compare-caption-b"></figcaption></figure></div><p class="dialog-note">Prepared AI examples. No live generation or garment size prediction.</p></dialog></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wearly — The fitting room</title>
+    <meta
+      name="description"
+      content="Explore six coordinated outfits, compare sample looks and save your favorites. A Wearly styling demo."
+    />
+    <meta name="theme-color" content="#f9f8f5" />
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to fitting room</a>
+    <header>
+      <a href="../" class="brand" aria-label="Wearly home">wearly<span>.</span></a
+      ><span class="header-title">THE FITTING ROOM</span
+      ><button id="saved-toggle" class="saved-nav" aria-pressed="false">
+        Saved looks <span id="saved-count">0</span>
+      </button>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR STYLE, CONSIDERED</p>
+          <h1>A good look.<br /><em>A little more you.</em></h1>
+        </div>
+        <div class="intro-right">
+          <p>
+            Six complete outfits. Three thoughtful edits.<br />Explore what works together, and why.
+          </p>
+          <span class="sample-label">Prepared AI samples · No photo upload</span>
+        </div>
+      </section>
+      <nav class="collections" aria-label="Outfit collection">
+        <button data-collection="winter" aria-pressed="true">Winter layers <span>02</span></button
+        ><button data-collection="men" aria-pressed="false">Men’s tailoring <span>02</span></button
+        ><button data-collection="spring" aria-pressed="false">
+          The spring edit <span>02</span>
+        </button>
+      </nav>
+      <section id="saved-panel" class="saved-panel" hidden>
+        <div class="section-label">
+          <h2>Your shortlist</h2>
+          <button id="close-saved" class="text-button">Close shortlist</button>
+        </div>
+        <p class="muted">Saved only in this browser. No account needed.</p>
+        <div id="saved-list"></div>
+      </section>
+      <section class="workspace">
+        <div class="photo-stage">
+          <div class="photo-top">
+            <span>THE SAMPLE FITTING ROOM</span><span id="look-number">01 / 02</span>
+          </div>
+          <img
+            id="main-photo"
+            src="../assets/demo-winter-0.webp"
+            alt="AI-generated sample model in a camel winter outfit"
+            width="768"
+            height="1024"
+          />
+          <div class="photo-caption">
+            <span id="photo-subtitle">THE WINTER EDIT</span>
+            <h2 id="photo-title">City in camel</h2>
+          </div>
+          <span class="photo-credit">AI-GENERATED STYLING CONCEPT</span>
+        </div>
+        <div class="editor">
+          <div class="editor-top">
+            <p class="eyebrow" id="collection-label">THE WINTER EDIT</p>
+            <span id="model-label">Sample model · Woman</span>
+          </div>
+          <h2>Find your feeling.</h2>
+          <p class="muted" id="collection-description">
+            Warm textures. Clean lines. A considered finish.
+          </p>
+          <div
+            id="look-options"
+            class="look-options"
+            role="group"
+            aria-label="Choose an outfit"
+          ></div>
+          <div class="outfit-detail">
+            <div class="detail-heading">
+              <h3>The complete look</h3>
+              <span id="piece-count">6 PIECES</span>
+            </div>
+            <ul id="pieces"></ul>
+          </div>
+          <div class="stylist-note">
+            <span class="note-mark" aria-hidden="true">✳</span>
+            <div>
+              <h3>Why it works</h3>
+              <p id="stylist-copy"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="save-look" class="primary" aria-pressed="false">Save this look</button
+            ><button id="compare" class="secondary">Compare looks</button>
+          </div>
+          <button id="download" class="download text-button">Download look card</button>
+          <p class="honest-note">
+            These looks are prepared examples, not live try-on results. The models and garments are
+            AI generated; they do not depict exact retailer products or predict fit.
+          </p>
+        </div>
+      </section>
+      <section class="shops">
+        <div>
+          <p class="eyebrow">CONTINUE THE INSPIRATION</p>
+          <h2>Find pieces you love.</h2>
+          <p>Browse a few familiar stores for similar styles.</p>
+        </div>
+        <div class="shop-links">
+          <a href="https://www.zara.com/us/" target="_blank" rel="noopener noreferrer"
+            >ZARA <span>Browse store</span></a
+          ><a href="https://www.massimodutti.com/us/" target="_blank" rel="noopener noreferrer"
+            >Massimo Dutti <span>Browse store</span></a
+          ><a href="https://shop.mango.com/us/en" target="_blank" rel="noopener noreferrer"
+            >MANGO <span>Browse store</span></a
+          >
+          <p>
+            Independent retailer links, US region. No affiliation or live stock connection. Images
+            above are styling concepts, not product listings.
+          </p>
+        </div>
+      </section>
+      <section class="next-step">
+        <p class="eyebrow">WHAT’S NEXT</p>
+        <h2>One day, your photo.<br /><em>Today, your next idea.</em></h2>
+        <p>
+          We’re exploring a personal fitting room for shopping across stores. For now, discover the
+          sample edits and keep your favorites.
+        </p>
+        <a href="../" class="text-button">About Wearly</a>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="../">wearly<span>.</span></a>
+      <p>Prepared AI imagery · Personal try-on coming later.</p>
+      <span>No email or photo collection.</span>
+    </footer>
+    <div id="status" role="status" aria-live="polite" class="toast"></div>
+    <dialog id="compare-dialog" aria-labelledby="compare-title">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">A DIFFERENT POINT OF VIEW</p>
+          <h2 id="compare-title">Side by side.</h2>
+        </div>
+        <button id="close-compare" class="close-button" aria-label="Close comparison">Close</button>
+      </div>
+      <p class="muted">Same sample model. Compare the styling, not physical fit.</p>
+      <div class="compare-selectors">
+        <label>Your first look<select id="compare-a"></select></label
+        ><label>Another possibility<select id="compare-b"></select></label>
+      </div>
+      <div class="compare-photos">
+        <figure>
+          <img id="compare-photo-a" alt="First selected sample outfit" />
+          <figcaption id="compare-caption-a"></figcaption>
+        </figure>
+        <figure>
+          <img id="compare-photo-b" alt="Second selected sample outfit" />
+          <figcaption id="compare-caption-b"></figcaption>
+        </figure>
+      </div>
+      <p class="dialog-note">
+        Prepared AI examples. No live generation or garment size prediction.
+      </p>
+    </dialog>
+  </body>
+</html>
