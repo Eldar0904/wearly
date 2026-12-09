@@ -8,6 +8,7 @@
   const contactEmail = trim(config.contactEmail);
   const analyticsToken = trim(config.cloudflareAnalyticsToken);
   const waitlistOn = Boolean(supabaseUrl && anonKey && contactEmail);
+  const instagramOn = Boolean(config.instagramWaitlist && contactEmail);
 
   // ---- Analytics: Cloudflare Web Analytics (no cookies) ----
   if (analyticsToken) {
@@ -39,6 +40,13 @@
   });
   document.querySelectorAll("[data-waitlist]").forEach((el) => {
     el.hidden = el.dataset.waitlist !== (waitlistOn ? "on" : "off");
+  });
+  document.querySelectorAll("[data-instagram]").forEach((el) => {
+    el.hidden = el.dataset.instagram !== (instagramOn ? "on" : "off");
+  });
+  // Copy that is only true when no emails are collected anywhere.
+  document.querySelectorAll("[data-no-email]").forEach((el) => {
+    el.hidden = waitlistOn || instagramOn;
   });
   document.querySelectorAll("[data-contact-email]").forEach((el) => {
     el.textContent = contactEmail;

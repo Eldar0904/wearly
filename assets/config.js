@@ -15,4 +15,9 @@ window.WEARLY_CONFIG = {
   // Cloudflare Web Analytics (cookieless). Cloudflare dashboard → Analytics & Logs →
   // Web Analytics → Add a site → copy the token from the snippet's data-cf-beacon.
   cloudflareAnalyticsToken: "",
+
+  // Instagram "Comment WAITLIST" DM signups. Set to true only once the DM automation is
+  // live and tested; the privacy page then describes it. Needs
+  // contactEmail too, so people know where to ask for removal.
+  instagramWaitlist: false,
 };
